@@ -117,8 +117,8 @@ async def update_savings_goal(
     for field, value in update_data.items():
         setattr(goal, field, value)
 
-    if goal.current_amount >= goal.target_amount:
-        goal.is_completed = True
+    if "is_completed" not in update_data:
+        goal.is_completed = goal.current_amount >= goal.target_amount
     goal.updated_at = datetime.now(timezone.utc)
 
     await goal.save()

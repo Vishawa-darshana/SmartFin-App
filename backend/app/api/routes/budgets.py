@@ -117,10 +117,21 @@ async def update_budget(
     if not budget:
         raise HTTPException(status_code=404, detail="Budget not found")
 
+    if payload.category_name is not None and payload.category_name != budget.category_name:
+        dup = await Budget.find_one(
+            Budget.profile_id == profile_id,
+            Budget.category_name == payload.category_name,
+            Budget.month == budget.month,
+            Budget.year == budget.year,
+        )
+        if dup and dup.id != budget.id:
+            raise HTTPException(
+                status_code=400,
+                detail="Budget already exists for this category in the specified month/year",
+            )
+        budget.category_name = payload.category_name
     if payload.monthly_limit is not None:
         budget.monthly_limit = payload.monthly_limit
-    if payload.category_name is not None:
-        budget.category_name = payload.category_name
     budget.updated_at = datetime.now(timezone.utc)
 
     await budget.save()

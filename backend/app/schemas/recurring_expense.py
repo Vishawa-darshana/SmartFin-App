@@ -1,21 +1,32 @@
 from pydantic import BaseModel, Field, BeforeValidator
-from typing import Annotated, Optional, Literal
-from datetime import date, datetime
-from decimal import Decimal
+from typing import Annotated, Optional, Literal, Any
+from datetime import date as DateType, datetime
+from decimal import Decimal, ROUND_HALF_UP
 
 StrObjectId = Annotated[str, BeforeValidator(str)]
 FrequencyType = Literal["DAILY", "WEEKLY", "MONTHLY", "QUARTERLY", "YEARLY"]
 
 
+def _parse_money(value: Any) -> Any:
+    if value is None:
+        return None
+    if isinstance(value, (float, int, str, Decimal)):
+        return Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return value
+
+
+MoneyField = Annotated[Decimal, BeforeValidator(_parse_money)]
+
+
 class RecurringExpenseBase(BaseModel):
     name: str
-    amount: Decimal = Field(..., gt=0, decimal_places=2)
+    amount: MoneyField = Field(..., gt=0)
     category_name: str
     category_id: Optional[str] = None
     frequency: FrequencyType
-    start_date: date
-    next_payment_date: date
-    end_date: Optional[date] = None
+    start_date: DateType
+    next_payment_date: DateType
+    end_date: Optional[DateType] = None
     notes: Optional[str] = None
     is_active: bool = True
 
@@ -26,12 +37,12 @@ class RecurringExpenseCreate(RecurringExpenseBase):
 
 class RecurringExpenseUpdate(BaseModel):
     name: Optional[str] = None
-    amount: Optional[Decimal] = Field(None, gt=0, decimal_places=2)
+    amount: Optional[MoneyField] = Field(None, gt=0)
     category_name: Optional[str] = None
     category_id: Optional[str] = None
     frequency: Optional[FrequencyType] = None
-    next_payment_date: Optional[date] = None
-    end_date: Optional[date] = None
+    next_payment_date: Optional[DateType] = None
+    end_date: Optional[DateType] = None
     is_active: Optional[bool] = None
     notes: Optional[str] = None
 
@@ -39,9 +50,9 @@ class RecurringExpenseUpdate(BaseModel):
 class RecurringInstanceResponse(BaseModel):
     id: StrObjectId
     recurring_expense_id: str
-    due_date: date
+    due_date: DateType
     amount: Decimal
-    paid_date: Optional[date] = None
+    paid_date: Optional[DateType] = None
     transaction_id: Optional[str] = None
     status: str
 

@@ -1,14 +1,25 @@
 from pydantic import BaseModel, Field, BeforeValidator
-from typing import Annotated, Optional, List
-from datetime import date, datetime
-from decimal import Decimal
+from typing import Annotated, Optional, List, Any
+from datetime import date as DateType, datetime
+from decimal import Decimal, ROUND_HALF_UP
 
 StrObjectId = Annotated[str, BeforeValidator(str)]
 
 
+def _parse_money(value: Any) -> Any:
+    if value is None:
+        return None
+    if isinstance(value, (float, int, str, Decimal)):
+        return Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return value
+
+
+MoneyField = Annotated[Decimal, BeforeValidator(_parse_money)]
+
+
 class ContributionBase(BaseModel):
-    amount: Decimal = Field(..., gt=0, decimal_places=2)
-    contribution_date: Optional[date] = None
+    amount: MoneyField = Field(..., gt=0)
+    contribution_date: Optional[DateType] = None
     notes: Optional[str] = None
 
 
@@ -27,20 +38,20 @@ class ContributionResponse(ContributionBase):
 
 class SavingsGoalBase(BaseModel):
     title: str
-    target_amount: Decimal = Field(..., gt=0, decimal_places=2)
-    target_date: Optional[date] = None
+    target_amount: MoneyField = Field(..., gt=0)
+    target_date: Optional[DateType] = None
     notes: Optional[str] = None
 
 
 class SavingsGoalCreate(SavingsGoalBase):
-    current_amount: Optional[Decimal] = Decimal("0.00")
+    current_amount: Optional[MoneyField] = Decimal("0.00")
 
 
 class SavingsGoalUpdate(BaseModel):
     title: Optional[str] = None
-    target_amount: Optional[Decimal] = Field(None, gt=0, decimal_places=2)
-    current_amount: Optional[Decimal] = None
-    target_date: Optional[date] = None
+    target_amount: Optional[MoneyField] = Field(None, gt=0)
+    current_amount: Optional[MoneyField] = None
+    target_date: Optional[DateType] = None
     is_completed: Optional[bool] = None
     notes: Optional[str] = None
 

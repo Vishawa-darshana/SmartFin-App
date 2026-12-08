@@ -1,4 +1,4 @@
-from datetime import date, datetime, timezone
+from datetime import date as DateType, datetime, timezone
 from typing import Literal, Optional
 from pydantic import Field
 from pymongo import IndexModel, ASCENDING, DESCENDING
@@ -12,7 +12,7 @@ class Transaction(BaseDocument):
     category_id: Optional[str] = None
     category_name: str
     description: str
-    date: date
+    date: DateType
     payment_method: Optional[str] = "Cash"
     notes: Optional[str] = None
     recurring_expense_id: Optional[str] = None
