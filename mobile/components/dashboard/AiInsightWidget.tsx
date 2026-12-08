@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Sparkles, ArrowRight, Lightbulb } from 'lucide-react-native';
+import { Bot, ArrowRight, Lightbulb } from 'lucide-react-native';
 
 interface AiInsightWidgetProps {
   insights?: string[];
@@ -40,7 +40,7 @@ export const AiInsightWidget: React.FC<AiInsightWidgetProps> = ({ insights = [] 
         <View className="flex-row items-center justify-between mb-2">
           <View className="flex-row items-center">
             <View className="w-7 h-7 rounded-full bg-purple-600 items-center justify-center mr-2">
-              <Sparkles size={13} color="#ffffff" />
+              <Bot size={15} color="#ffffff" />
             </View>
             <Text className="text-xs uppercase tracking-wider font-bold text-purple-800">
               SmartFin AI Insights

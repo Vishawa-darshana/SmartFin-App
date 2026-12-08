@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
-import { PlusCircle, MinusCircle, PieChart, Sparkles } from 'lucide-react-native';
+import { PlusCircle, MinusCircle, PieChart, Bot } from 'lucide-react-native';
 
 interface QuickActionsProps {
   onAddTransaction?: (type: 'EXPENSE' | 'INCOME') => void;
@@ -47,7 +47,7 @@ export const QuickActions: React.FC<QuickActionsProps> = ({ onAddTransaction }) 
     {
       id: 'assistant',
       label: 'SmartFin AI',
-      icon: Sparkles,
+      icon: Bot,
       bgColor: 'bg-purple-50',
       textColor: 'text-purple-700',
       iconColor: '#7c3aed',

@@ -9,10 +9,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
-import { Sparkles, Bell } from 'lucide-react-native';
+import { Bell } from 'lucide-react-native';
 
 import apiClient from '../../services/api';
 import GlassBackground from '../../components/common/GlassBackground';
+import SmartFinLogo from '../../components/common/SmartFinLogo';
 import BalanceHeader from '../../components/dashboard/BalanceHeader';
 import QuickActions from '../../components/dashboard/QuickActions';
 import DateFilterBar from '../../components/dashboard/DateFilterBar';
@@ -142,9 +143,7 @@ export default function DashboardScreen() {
           }}
         >
           <View className="flex-row items-center">
-            <View className="w-8 h-8 rounded-xl bg-emerald-600 items-center justify-center mr-2.5 shadow-sm">
-              <Sparkles size={16} color="#ffffff" />
-            </View>
+            <SmartFinLogo size={38} />
             <View>
               <Text className="text-lg font-extrabold text-slate-900 tracking-tight">SmartFin AI</Text>
               <Text className="text-[11px] font-semibold text-emerald-600">Personal Finance</Text>

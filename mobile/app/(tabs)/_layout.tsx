@@ -7,7 +7,7 @@ import {
   LayoutDashboard,
   ArrowLeftRight,
   PieChart,
-  Sparkles,
+  Bot,
   Menu,
 } from 'lucide-react-native';
 
@@ -57,7 +57,7 @@ const CenterAiCircleIcon: React.FC<{ focused: boolean }> = ({ focused }) => (
       elevation: 8,
     }}
   >
-    <Sparkles size={22} color="#ffffff" />
+    <Bot size={24} color="#ffffff" />
   </View>
 );
 

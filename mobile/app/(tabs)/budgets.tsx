@@ -321,11 +321,19 @@ export default function BudgetsScreen() {
                         {pct}%
                       </Text>
                     </View>
-                    <TouchableOpacity onPress={() => openEditModal(item)} className="p-1 mr-1">
-                      <Pencil size={13} color="#64748b" />
+                    <TouchableOpacity
+                      onPress={() => openEditModal(item)}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      className="p-2 rounded-lg bg-slate-100 mr-1.5"
+                    >
+                      <Pencil size={14} color="#475569" />
                     </TouchableOpacity>
-                    <TouchableOpacity onPress={() => handleDeleteBudget(item)} className="p-1">
-                      <Trash2 size={13} color="#e11d48" />
+                    <TouchableOpacity
+                      onPress={() => handleDeleteBudget(item)}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      className="p-2 rounded-lg bg-rose-50"
+                    >
+                      <Trash2 size={14} color="#e11d48" />
                     </TouchableOpacity>
                   </View>
                 </View>

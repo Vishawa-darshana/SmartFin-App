@@ -1,34 +1,40 @@
 import axios from 'axios';
-import { Platform } from 'react-native';
 
 /**
- * Default API host addresses:
- * - Android Emulator: 10.0.2.2
- * - iOS Simulator / Web: localhost
- * - Physical Device: Replace with your development machine's local LAN IP (e.g., 192.168.1.X)
+ * Production Cloud Backend (Vercel)
+ * Can be overridden locally via EXPO_PUBLIC_API_URL in mobile/.env
  */
-const getDefaultBaseUrl = (): string => {
-  if (Platform.OS === 'android') {
-    return 'http://10.0.2.2:8000/api';
+const DEFAULT_CLOUD_API_URL = 'https://smart-fin-app-iota.vercel.app/api';
+
+const normalizeApiBaseUrl = (rawUrl?: string): string => {
+  if (!rawUrl || !rawUrl.trim()) {
+    return DEFAULT_CLOUD_API_URL;
   }
-  return 'http://localhost:8000/api';
+  const trimmed = rawUrl.trim().replace(/\/+$/, '');
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
 };
 
-export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || getDefaultBaseUrl();
+export const API_BASE_URL = normalizeApiBaseUrl(process.env.EXPO_PUBLIC_API_URL);
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  timeout: 20000,
 });
 
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message =
-      error?.response?.data?.detail || error?.message || 'An unexpected error occurred';
+    const rawDetail = error?.response?.data?.detail;
+    const message = Array.isArray(rawDetail)
+      ? rawDetail
+          .map((d: any) => `${d?.loc?.slice(-1)?.[0] ?? 'field'}: ${d?.msg ?? 'invalid value'}`)
+          .join('\n')
+      : typeof rawDetail === 'string'
+      ? rawDetail
+      : error?.message || 'An unexpected error occurred';
     return Promise.reject(new Error(message));
   }
 );

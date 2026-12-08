@@ -389,18 +389,20 @@ export default function TransactionsScreen() {
                           {isIncome ? '+' : '-'}Rs.{' '}
                           {Number(tx.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                         </Text>
-                        <View className="flex-row items-center mt-1">
+                        <View className="flex-row items-center mt-1.5">
                           <TouchableOpacity
                             onPress={() => openEditModal(tx)}
-                            className="p-1 mr-2"
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                            className="p-2 rounded-lg bg-slate-100 mr-2"
                           >
-                            <Pencil size={13} color="#64748b" />
+                            <Pencil size={14} color="#475569" />
                           </TouchableOpacity>
                           <TouchableOpacity
                             onPress={() => handleDeleteTransaction(tx)}
-                            className="p-1"
+                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                            className="p-2 rounded-lg bg-rose-50"
                           >
-                            <Trash2 size={13} color="#e11d48" />
+                            <Trash2 size={14} color="#e11d48" />
                           </TouchableOpacity>
                         </View>
                       </View>
